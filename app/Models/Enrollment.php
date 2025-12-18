@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Enrollment extends Model
+{
+    /** @use HasFactory<\Database\Factories\EnrollmentFactory> */
+    use HasFactory;
+
+    public function semesterOffering(): BelongsTo
+    {
+        return $this->belongsTo(SemesterOffering::class);
+    }
+}

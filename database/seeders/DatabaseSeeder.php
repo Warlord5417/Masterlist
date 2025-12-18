@@ -21,7 +21,8 @@ class DatabaseSeeder extends Seeder
             SemesterSeeder::class,
             CourseSeeder::class,
             SemesterOfferingSeeder::class,
-            CadetSeeder::class
+            CadetSeeder::class,
+            EnrollmentSeeder::class
         ]);
     }
 }
