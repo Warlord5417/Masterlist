@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('training_sessions', function (Blueprint $table) {
             $table->id();
             $table->date('date_conducted')->unique();
-            $table->integer('time_start_in_military_time');
-            $table->integer('time_end_in_military_time');
+            $table->time('time_start');
+            $table->time('time_end');
             $table->double('hours_credit')->default(4);
             $table->foreignId('address_id')->constrained()->onDelete('cascade');
             $table->timestamps();
