@@ -17,7 +17,7 @@ class CadetFactory extends Factory
     public function definition(): array
     {
         return [
-            "edp_number" => fake()->numberBetween('1', '999999'),
+            "edp_number" => fake()->unique()->numberBetween('1', '999999'),
             "first_name" => fake()->firstName(),
             "middle_name" => fake()->lastName(),
             "last_name" => fake()->lastName(),
