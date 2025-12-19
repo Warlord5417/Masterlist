@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Address;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,11 @@ class TrainingSessionFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            "date_conducted" => fake()->unique()->date(),
+            "time_start" => fake()->time(),
+            "time_end" => fake()->time(),
+            "hours_credit" => 4,
+            "address_id" => Address::factory()
         ];
     }
 }
