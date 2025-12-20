@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSemesterRequest;
+use App\Http\Resources\SemesterResource;
 use App\Models\SchoolYear;
 
 class SemesterController extends Controller
@@ -13,6 +14,6 @@ class SemesterController extends Controller
         $semester = $schoolYear
             ->semesters()
             ->create($request->validated());
-        return $semester;
+        return new SemesterResource($semester);
     }
 }

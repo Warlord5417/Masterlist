@@ -15,9 +15,16 @@ class SchoolYearResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
+            "school_year_id" => $this->id,
+            "school_year_description" => $this->getSchoolYearDescription(),
+            "no_of_semesters" => $this->semesters()->count(),
             "start" => $this->start,
             "end" => $this->end
         ];
+    }
+
+    private function getSchoolYearDescription()
+    {
+        return "SY " . date('Y', strtotime($this->start)) . "-" . date('Y', strtotime($this->end));
     }
 }
