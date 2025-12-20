@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreSemesterRequest;
+use App\Models\SchoolYear;
+
+class SemesterController extends Controller
+{
+    public function store(SchoolYear $schoolYear, StoreSemesterRequest $request)
+    {
+        $semester = $schoolYear
+            ->semesters()
+            ->create($request->validated());
+        return $semester;
+    }
+}

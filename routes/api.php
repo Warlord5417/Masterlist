@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\SchoolYearController;
+use App\Http\Controllers\Api\V1\SemesterController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,9 @@ Route::prefix('/v1/schoolyears')
         Route::get('/{schoolYear}', 'show');
         Route::put('/{schoolYear}', 'update');
         Route::delete('/{schoolYear}', 'delete');
+    });
+
+Route::prefix('/v1/schoolyears/{schoolYear}/semesters')
+    ->controller(SemesterController::class)->group(function () {
+        Route::post('/', 'store');
     });

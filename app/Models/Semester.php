@@ -13,6 +13,8 @@ class Semester extends Model
     /** @use HasFactory<\Database\Factories\SemesterFactory> */
     use HasFactory;
 
+    protected $fillable = ["nth_semester"];
+
     public function schoolYear(): BelongsTo
     {
         return $this->belongsTo(SchoolYear::class);
