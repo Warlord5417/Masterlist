@@ -23,7 +23,7 @@ class SemesterResource extends JsonResource
 
     private function getSemesterDescription()
     {
-        if ($this->semester == '1')
+        if ($this->nth_semester == '1')
             return "First Semester";
         else return "Second Semester";
     }
