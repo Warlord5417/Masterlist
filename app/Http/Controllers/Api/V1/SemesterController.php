@@ -16,4 +16,22 @@ class SemesterController extends Controller
             ->create($request->validated());
         return new SemesterResource($semester);
     }
+
+    public function show(SchoolYear $schoolYear, string $semesterId)
+    {
+        $semester = $schoolYear
+            ->semesters()
+            ->findOrFail($semesterId);
+        return new SemesterResource($semester);
+    }
+
+    public function index(SchoolYear $schoolYear)
+    {
+        $semesters = $schoolYear
+            ->semesters()
+            ->with('schoolYear')
+            ->orderBy('nth_semester')
+            ->paginate();
+        return SemesterResource::collection($semesters);
+    }
 }

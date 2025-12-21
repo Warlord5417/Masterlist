@@ -22,4 +22,6 @@ Route::prefix('/v1/schoolyears')
 Route::prefix('/v1/schoolyears/{schoolYear}/semesters')
     ->controller(SemesterController::class)->group(function () {
         Route::post('/', 'store');
+        Route::get('/{semesterId}', 'show');
+        Route::get('/', 'index');
     });
