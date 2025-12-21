@@ -18,7 +18,7 @@ class SchoolYearController extends Controller
 
     public function index()
     {
-        $schoolYears = SchoolYear::paginate();
+        $schoolYears = SchoolYear::withCount('semesters')->paginate();
         return SchoolYearResource::collection($schoolYears);
     }
 
