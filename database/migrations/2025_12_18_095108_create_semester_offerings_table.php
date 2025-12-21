@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('semester_id')->constrained()->onDelete('cascade');
             $table->foreignId('course_id')->constrained();
+            $table->unique(['semester_id', 'course_id']);
             $table->timestamps();
         });
     }
