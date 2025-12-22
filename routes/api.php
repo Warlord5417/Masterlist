@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\CourseController;
 use App\Http\Controllers\Api\V1\SchoolYearController;
 use App\Http\Controllers\Api\V1\SemesterController;
 use Illuminate\Http\Request;
@@ -11,7 +12,8 @@ Route::get('/user', function (Request $request) {
 
 
 Route::prefix('/v1/schoolyears')
-    ->controller(SchoolYearController::class)->group(function () {
+    ->controller(SchoolYearController::class)
+    ->group(function () {
         Route::post('/', 'store');
         Route::get('/', 'index');
         Route::get('/{schoolYear}', 'show');
@@ -20,10 +22,17 @@ Route::prefix('/v1/schoolyears')
     });
 
 Route::prefix('/v1/schoolyears/{schoolYear}/semesters')
-    ->controller(SemesterController::class)->group(function () {
+    ->controller(SemesterController::class)
+    ->group(function () {
         Route::post('/', 'store');
         Route::get('/{semesterId}', 'show');
         Route::get('/', 'index');
         Route::put('/{semesterId}', 'update');
         Route::delete('/{semesterId}', 'delete');
+    });
+
+Route::prefix('/v1/courses')
+    ->controller(CourseController::class)
+    ->group(function () {
+        Route::post('/', 'store');
     });

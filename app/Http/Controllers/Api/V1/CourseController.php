@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreCourseRequest;
+use App\Http\Resources\CourseResource;
+use App\Models\Course;
+
+class CourseController extends Controller
+{
+    public function store(StoreCourseRequest $request)
+    {
+        $course = Course::create($request->validated());
+        return new CourseResource($course);
+    }
+}
