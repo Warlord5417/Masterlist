@@ -14,4 +14,10 @@ class CourseController extends Controller
         $course = Course::create($request->validated());
         return new CourseResource($course);
     }
+
+    public function index()
+    {
+        $courses = Course::paginate();
+        return CourseResource::collection($courses);
+    }
 }

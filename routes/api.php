@@ -35,4 +35,5 @@ Route::prefix('/v1/courses')
     ->controller(CourseController::class)
     ->group(function () {
         Route::post('/', 'store');
+        Route::get('/', 'index');
     });
