@@ -30,6 +30,11 @@ class CourseController extends Controller
     public function update(Course $course, UpdateCourseRequest $request)
     {
         $course->update($request->validated());
-        return  new CourseResource($course);
+        return new CourseResource($course);
+    }
+
+    public function delete(Course $course)
+    {
+        $course->delete();
     }
 }

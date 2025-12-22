@@ -38,4 +38,5 @@ Route::prefix('/v1/courses')
         Route::get('/', 'index');
         Route::get('/{course}', 'show');
         Route::put('/{course}', 'update');
+        Route::delete('/{course}', 'delete');
     });
