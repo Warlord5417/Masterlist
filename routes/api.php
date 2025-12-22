@@ -25,4 +25,5 @@ Route::prefix('/v1/schoolyears/{schoolYear}/semesters')
         Route::get('/{semesterId}', 'show');
         Route::get('/', 'index');
         Route::put('/{semesterId}', 'update');
+        Route::delete('/{semesterId}', 'delete');
     });

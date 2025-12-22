@@ -43,4 +43,12 @@ class SemesterController extends Controller
         $semester->update($request->validated());
         return new SemesterResource($semester);
     }
+
+    public function delete(SchoolYear $schoolYear, string $semesterId)
+    {
+        $schoolYear
+            ->semesters()
+            ->findOrFail($semesterId)
+            ->delete();
+    }
 }
