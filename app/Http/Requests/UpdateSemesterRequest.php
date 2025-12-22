@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\NthSemesterRule;
 use Illuminate\Validation\Rule;
 
 class UpdateSemesterRequest extends StoreSemesterRequest
@@ -28,7 +29,9 @@ class UpdateSemesterRequest extends StoreSemesterRequest
         return [
             "nth_semester" => [
                 "required",
-                $rule
+                "numeric",
+                $rule,
+                new NthSemesterRule()
             ]
         ];
     }
