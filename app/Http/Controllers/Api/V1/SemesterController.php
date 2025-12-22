@@ -29,7 +29,6 @@ class SemesterController extends Controller
     {
         $semesters = $schoolYear
             ->semesters()
-            ->with('schoolYear')
             ->orderBy('nth_semester')
             ->paginate();
         return SemesterResource::collection($semesters);
