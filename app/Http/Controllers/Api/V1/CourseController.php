@@ -20,4 +20,9 @@ class CourseController extends Controller
         $courses = Course::paginate();
         return CourseResource::collection($courses);
     }
+
+    public function show(Course $course)
+    {
+        return new CourseResource($course);
+    }
 }
