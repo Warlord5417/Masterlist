@@ -37,4 +37,5 @@ Route::prefix('/v1/courses')
         Route::post('/', 'store');
         Route::get('/', 'index');
         Route::get('/{course}', 'show');
+        Route::put('/{course}', 'update');
     });
