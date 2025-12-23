@@ -21,4 +21,9 @@ class CadetController extends Controller
         $cadet->update($request->validated());
         return new CadetResource($cadet);
     }
+
+    public function delete(Cadet $cadet)
+    {
+        $cadet->delete();
+    }
 }
