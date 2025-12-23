@@ -22,6 +22,7 @@ class SemesterOfferingController extends Controller
     {
         $offering = $semester
             ->offerings()
+            ->withCount('enrollments')
             ->findOrFail($offeringId);
         return new SemesterOfferingResource($offering);
     }
@@ -30,6 +31,7 @@ class SemesterOfferingController extends Controller
     {
         $offerings = $semester
             ->offerings()
+            ->withCount('enrollments')
             ->paginate();
         return SemesterOfferingResource::collection($offerings);
     }
@@ -38,6 +40,7 @@ class SemesterOfferingController extends Controller
     {
         $offering = $semester
             ->offerings()
+            ->withCount('enrollments')
             ->findOrFail($offeringId);
         $offering->update($request->validated());
         return new SemesterOfferingResource($offering);

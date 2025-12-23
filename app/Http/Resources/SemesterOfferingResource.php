@@ -16,7 +16,8 @@ class SemesterOfferingResource extends JsonResource
     {
         return [
             "semester_offering_id" => $this->id,
-            "course" => new CourseResource($this->course)
+            "course" => new CourseResource($this->course),
+            "total_cadets" => $this->enrollments_count
         ];
     }
 }
