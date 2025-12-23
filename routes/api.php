@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\CadetController;
 use App\Http\Controllers\Api\V1\CourseController;
 use App\Http\Controllers\Api\V1\SchoolYearController;
 use App\Http\Controllers\Api\V1\SemesterController;
@@ -50,4 +51,10 @@ Route::prefix('/v1/semesters/{semester}/offerings')
         Route::get('/', 'index');
         Route::put('/{offeringId}', 'update');
         Route::delete('/{offeringId}', 'delete');
+    });
+
+Route::prefix('/v1/cadets')
+    ->controller(CadetController::class)
+    ->group(function () {
+        Route::post('/', 'store');
     });
