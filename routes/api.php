@@ -48,4 +48,5 @@ Route::prefix('/v1/semesters/{semester}/offerings')
         Route::post('/', 'store');
         Route::get('/{offeringId}', 'show');
         Route::get('/', 'index');
+        Route::delete('/{offeringId}', 'delete');
     });

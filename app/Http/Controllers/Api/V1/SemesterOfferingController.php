@@ -32,4 +32,12 @@ class SemesterOfferingController extends Controller
             ->paginate();
         return SemesterOfferingResource::collection($offerings);
     }
+
+    public function delete(Semester $semester, string $offeringId)
+    {
+        $semester
+            ->offerings()
+            ->findOrFail($offeringId)
+            ->delete();
+    }
 }
