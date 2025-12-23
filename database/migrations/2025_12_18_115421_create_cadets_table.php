@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('cadets', function (Blueprint $table) {
             $table->id();
             $table->string('edp_number')->unique();
-            $table->string('serial_number')->nullable();
+            $table->string('serial_number')->nullable()->unique();
             $table->string('first_name');
             $table->string('middle_name')->nullable();
             $table->string('last_name');
