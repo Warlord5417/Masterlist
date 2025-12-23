@@ -24,4 +24,12 @@ class SemesterOfferingController extends Controller
             ->findOrFail($offeringId);
         return new SemesterOfferingResource($offering);
     }
+
+    public function index(Semester $semester)
+    {
+        $offerings = $semester
+            ->offerings()
+            ->paginate();
+        return SemesterOfferingResource::collection($offerings);
+    }
 }

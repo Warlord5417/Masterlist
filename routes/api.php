@@ -47,4 +47,5 @@ Route::prefix('/v1/semesters/{semester}/offerings')
     ->group(function () {
         Route::post('/', 'store');
         Route::get('/{offeringId}', 'show');
+        Route::get('/', 'index');
     });
