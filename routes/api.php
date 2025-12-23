@@ -57,6 +57,8 @@ Route::prefix('/v1/cadets')
     ->controller(CadetController::class)
     ->group(function () {
         Route::post('/', 'store');
+        Route::get('/{cadet}', 'show');
+        Route::get("/", 'index');
         Route::put('/{cadet}', 'update');
         Route::delete('/{cadet}', 'delete');
     });

@@ -16,6 +16,19 @@ class CadetController extends Controller
         return new CadetResource($cadet);
     }
 
+    public function index()
+    {
+        $cadets = Cadet::orderBy('sex', 'desc')
+            ->orderby('last_name')
+            ->paginate();
+        return CadetResource::collection($cadets);
+    }
+
+    public function show(Cadet $cadet)
+    {
+        return new CadetResource($cadet);
+    }
+
     public function update(Cadet $cadet, UpdateCadetRequest $request)
     {
         $cadet->update($request->validated());
