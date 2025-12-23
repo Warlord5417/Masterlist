@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreSemesterOfferingRequest;
+use App\Http\Resources\SemesterOfferingResource;
+use App\Models\Semester;
+
+class SemesterOfferingController extends Controller
+{
+    public function store(Semester $semester, StoreSemesterOfferingRequest $request)
+    {
+        $offering = $semester
+            ->offerings()
+            ->create($request->validated());
+        return new SemesterOfferingResource($offering);
+    }
+}

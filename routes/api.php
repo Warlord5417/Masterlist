@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\CourseController;
 use App\Http\Controllers\Api\V1\SchoolYearController;
 use App\Http\Controllers\Api\V1\SemesterController;
+use App\Http\Controllers\Api\V1\SemesterOfferingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -39,4 +40,10 @@ Route::prefix('/v1/courses')
         Route::get('/{course}', 'show');
         Route::put('/{course}', 'update');
         Route::delete('/{course}', 'delete');
+    });
+
+Route::prefix('/v1/semesters/{semester}/offerings')
+    ->controller(SemesterOfferingController::class)
+    ->group(function () {
+        Route::post('/', 'store');
     });

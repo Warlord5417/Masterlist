@@ -12,6 +12,8 @@ class SemesterOffering extends Model
     /** @use HasFactory<\Database\Factories\SemesterOfferingFactory> */
     use HasFactory;
 
+    protected $fillable = ["course_id"];
+
     public function semester(): BelongsTo
     {
         return $this->belongsTo(Semester::class);
