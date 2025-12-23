@@ -16,4 +16,12 @@ class SemesterOfferingController extends Controller
             ->create($request->validated());
         return new SemesterOfferingResource($offering);
     }
+
+    public function show(Semester $semester, string $offeringId)
+    {
+        $offering = $semester
+            ->offerings()
+            ->findOrFail($offeringId);
+        return new SemesterOfferingResource($offering);
+    }
 }

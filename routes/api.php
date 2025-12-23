@@ -46,4 +46,5 @@ Route::prefix('/v1/semesters/{semester}/offerings')
     ->controller(SemesterOfferingController::class)
     ->group(function () {
         Route::post('/', 'store');
+        Route::get('/{offeringId}', 'show');
     });
