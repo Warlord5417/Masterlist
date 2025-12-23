@@ -22,6 +22,7 @@ class SemesterController extends Controller
     {
         $semester = $schoolYear
             ->semesters()
+            ->with(["offerings" => fn($query) => $query->withCount('enrollments')])
             ->findOrFail($semesterId);
         return new SemesterResource($semester);
     }
@@ -30,6 +31,7 @@ class SemesterController extends Controller
     {
         $semesters = $schoolYear
             ->semesters()
+            ->with(["offerings" => fn($query) => $query->withCount('enrollments')])
             ->orderBy('nth_semester')
             ->paginate();
         return SemesterResource::collection($semesters);
@@ -39,6 +41,7 @@ class SemesterController extends Controller
     {
         $semester = $schoolYear
             ->semesters()
+            ->with(["offerings" => fn($query) => $query->withCount('enrollments')])
             ->findOrFail($semesterId);
         $semester->update($request->validated());
         return new SemesterResource($semester);
