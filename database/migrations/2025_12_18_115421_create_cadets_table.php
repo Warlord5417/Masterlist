@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('cadets', function (Blueprint $table) {
             $table->id();
             $table->string('edp_number')->unique();
-            $table->string('first_name');
             $table->string('serial_number')->nullable();
+            $table->string('first_name');
             $table->string('middle_name')->nullable();
             $table->string('last_name');
             $table->enum('sex', ['Male', 'Female']);
             $table->date('date_of_birth');
-            $table->string('blood_type');
+            $table->string('blood_type')->nullable();
             $table->double('height_in_meters');
             $table->double('weight_in_kilograms');
             $table->timestamps();
