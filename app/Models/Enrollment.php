@@ -15,4 +15,9 @@ class Enrollment extends Model
     {
         return $this->belongsTo(SemesterOffering::class);
     }
+
+    public function cadet(): BelongsTo
+    {
+        return $this->belongsTo(Cadet::class);
+    }
 }
