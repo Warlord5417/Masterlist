@@ -14,12 +14,26 @@ class SemesterResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+
+        $totalMaleCadets = $this
+            ->enrollments()
+            ->male()
+            ->count();
+
+        $totalFemaleCadets = $this->enrollments()
+            ->female()
+            ->count();
+
+        $totalCadets = $totalFemaleCadets + $totalMaleCadets;
+
         return [
             "semester_id" => $this->id,
             "nth_semester" => $this->nth_semester,
             "semester_description" => $this->getSemesterDescription(),
+            "total_male_cadets" => $totalMaleCadets,
+            "total_female_cadets" => $totalFemaleCadets,
+            "total_cadets" => $totalCadets,
             "semester_offerings" => SemesterOfferingResource::collection($this->offerings),
-            "total_cadets" => $this->enrollments()->count()
         ];
     }
 
