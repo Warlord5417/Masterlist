@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Cadet extends Model
 {
@@ -22,4 +25,21 @@ class Cadet extends Model
         "weight_in_kilograms",
         "blood_type"
     ];
+
+    public function offerings(): BelongsToMany
+    {
+        return $this->belongsToMany(SemesterOffering::class, 'enrollments');
+    }
+
+    #[Scope]
+    protected function female(Builder $query)
+    {
+        $query->where('sex', 'Female');
+    }
+
+    #[Scope]
+    protected function male(Builder $query)
+    {
+        $query->where('sex', 'Male');
+    }
 }
