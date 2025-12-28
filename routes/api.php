@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\CadetController;
 use App\Http\Controllers\Api\V1\CourseController;
+use App\Http\Controllers\Api\V1\EnrollmentController;
 use App\Http\Controllers\Api\V1\SchoolYearController;
 use App\Http\Controllers\Api\V1\SemesterController;
 use App\Http\Controllers\Api\V1\SemesterOfferingController;
@@ -61,4 +62,10 @@ Route::prefix('/v1/cadets')
         Route::get("/", 'index');
         Route::put('/{cadet}', 'update');
         Route::delete('/{cadet}', 'delete');
+    });
+
+Route::prefix('/v1/cadets/{cadet}/enrollments')
+    ->controller(EnrollmentController::class)
+    ->group(function () {
+        Route::post('/', 'store');
     });

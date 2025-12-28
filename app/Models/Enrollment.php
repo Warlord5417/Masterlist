@@ -13,6 +13,8 @@ class Enrollment extends Model
     /** @use HasFactory<\Database\Factories\EnrollmentFactory> */
     use HasFactory;
 
+    protected $fillable = ["semester_offering_id"];
+
     public function semesterOffering(): BelongsTo
     {
         return $this->belongsTo(SemesterOffering::class);
@@ -22,6 +24,7 @@ class Enrollment extends Model
     {
         return $this->belongsTo(Cadet::class);
     }
+
 
     #[Scope]
     public function male(Builder $query)
