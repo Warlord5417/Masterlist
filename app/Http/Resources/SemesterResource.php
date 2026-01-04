@@ -28,6 +28,7 @@ class SemesterResource extends JsonResource
 
         return [
             "semester_id" => $this->id,
+            "schoolYear" => new SchoolYearResource($this->schoolYear),
             "nth_semester" => $this->nth_semester,
             "semester_description" => $this->getSemesterDescription(),
             "total_male_cadets" => $totalMaleCadets,
